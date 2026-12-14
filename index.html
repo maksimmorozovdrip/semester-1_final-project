@@ -1,16 +1,174 @@
 <!doctype html>
 <html lang="ru">
+  <!-- Настраиваем страницу, подключаем стили и значок вкладки. -->
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Старт семестрового проекта</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Пиксель — музей ретроигр</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <meta name="description" content="Каталог и бронирование сессий музея ретроигр «Пиксель»." />
+    <link rel="icon" href="/src/art/arcade.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#10102d" />
   </head>
+
   <body>
+    <!-- Задаём общий фон для шапки и главного экрана. -->
+    <div class="sky">
+      <header class="header wrap">
+        <a class="header__brand" href="#">
+          <img src="/src/art/logo.svg" width="164" height="28" alt="Пиксель" />
+        </a>
+
+        <!-- Размещаем в меню ссылки и кнопку «Бронь». -->
+        <nav class="header__nav">
+          <a href="#catalog">Каталог</a>
+          <button id="open-booking" aria-haspopup="dialog">Бронь</button>
+          <a href="#history">Заявки <span id="count">0</span></a>
+        </nav>
+      </header>
+
+      <!-- Показываем дату встречи и ссылку на игры. -->
+      <section class="hero wrap">
+        <div>
+          <h1>МУЗЕЙ <span>РЕТРОИГР</span></h1>
+          <p class="hero__date">20 января 2027 года • с 10:00</p>
+          <p>Выберите игру и забронируйте до пяти мест на демонстрацию.</p>
+          <a class="start" href="#catalog">▶ Выбрать сессию</a>
+        </div>
+        <div class="hero__art">
+          <img src="/src/art/crab.svg" alt="Фиолетовый краб из Space Invaders" />
+        </div>
+      </section>
+    </div>
     <main>
-      <h1>Стартовый проект</h1>
-      <p id="startup-status">Модуль TypeScript ещё не подключён.</p>
-      <p>Задание и требования находятся в README.md.</p>
+      <!-- Показываем счётчик сеансов и фильтры по категориям. -->
+      <div class="strip" id="catalog">
+        <div class="wrap row">
+          <h2>Сессии <span id="total" aria-live="polite"></span></h2>
+          <div id="filters" class="filters" role="group" aria-label="Категория"></div>
+        </div>
+      </div>
+
+      <!-- При ошибке загрузки предлагаем повторить запрос. -->
+      <div id="notice" role="status"></div>
+
+      <!-- Размещаем поиск над результатами. -->
+      <section class="wrap">
+        <div class="row tools">
+          <h2>Каталог игр</h2>
+          <input
+            id="search"
+            type="search"
+            aria-label="Поиск сессий"
+            placeholder="Поиск по названию"
+          />
+        </div>
+        <p id="filter-error" role="status"></p>
+        <p id="loading" role="status">Загружаем каталог…</p>
+
+        <!-- Сюда renderCatalog добавляет карточки игр. -->
+        <div id="cards" class="catalog"></div>
+
+        <!-- Если игр не нашлось, предлагаем сбросить фильтры. -->
+        <p id="empty" hidden>
+          По вашему запросу нет сессий.
+          <button id="reset">Сбросить фильтры</button>
+        </p>
+      </section>
+
+      <!-- Открываем одну и ту же форму для всех игр. -->
+      <dialog id="booking" class="panel" aria-labelledby="details" closedby="any">
+        <div>
+          <!-- При открытии окна переводим фокус на название игры. -->
+          <h2 id="details" tabindex="-1" autofocus>Бронирование</h2>
+          <p id="description">Выберите сессию в каталоге.</p>
+          <strong id="availability"></strong>
+          <button id="choose">Выбрать сессию</button>
+        </div>
+
+        <!-- Объединяем поля, чтобы отключать их на время отправки. -->
+        <form novalidate autocomplete="off">
+          <fieldset>
+            <!-- Передаём id сеанса через скрытое поле. -->
+            <input type="hidden" name="itemId" />
+            <span class="error" id="itemId-error"></span>
+
+            <!-- Привязываем сообщения об ошибках к полям имени и почты. -->
+            <label>
+              Имя
+              <input name="name" aria-describedby="name-error" />
+              <span class="error" id="name-error"></span>
+            </label>
+
+            <label>
+              Электронная почта
+              <input name="email" type="email" aria-describedby="email-error" />
+              <span class="error" id="email-error"></span>
+            </label>
+
+            <!-- До проверки формы читаем количество мест как текст. -->
+            <label>
+              Места (от 1 до 5)
+              <input
+                name="quantity"
+                value="1"
+                inputmode="numeric"
+                aria-describedby="quantity-error"
+              />
+              <span class="error" id="quantity-error"></span>
+            </label>
+
+            <!-- Добавляем необязательное поле для комментария. -->
+            <label>
+              Комментарий (до 200 символов, необязательно)
+              <textarea name="comment" rows="2" aria-describedby="comment-error"></textarea>
+              <span class="error" id="comment-error"></span>
+            </label>
+
+            <!-- Отправляем заявку, сохраняем черновик или очищаем форму. -->
+            <button class="primary" id="submit">Забронировать</button>
+            <div class="row">
+              <button type="button" id="draft">Сохранить черновик</button>
+              <button type="button" id="clear">Очистить форму</button>
+            </div>
+          </fieldset>
+
+          <!-- Показываем сообщение о черновике или ошибке отправки. -->
+          <p id="result" role="status"></p>
+        </form>
+        <button id="close-booking" aria-label="Закрыть окно">×</button>
+      </dialog>
+
+      <!-- Выводим историю заявок и кнопку обновления. -->
+      <section id="history">
+        <div class="wrap">
+          <div class="row">
+            <h2>Заявки</h2>
+            <button id="refresh">Обновить данные</button>
+          </div>
+          <p id="action" tabindex="-1" role="status"></p>
+          <div id="list"></div>
+        </div>
+      </section>
+
+      <!-- По этому шаблону выводим каждую заявку. -->
+      <template id="record">
+        <article class="record">
+          <div>
+            <strong></strong>
+            <p class="record__details"></p>
+            <p class="record__comment"></p>
+          </div>
+          <button type="button">Отменить</button>
+        </article>
+      </template>
     </main>
+
+    <!-- Возвращаемся к началу страницы по ссылке «Наверх». -->
+    <footer>
+      <div class="wrap row"><a href="#">↑ Наверх</a><span>Пиксель / Учебный проект</span></div>
+    </footer>
+    <!-- Запускаем приложение через main.ts. -->
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

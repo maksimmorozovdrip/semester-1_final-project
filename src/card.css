@@ -1,0 +1,133 @@
+/* Растягиваем карточку на всю высоту ячейки. */
+:host {
+  display: grid;
+  min-width: 0;
+}
+
+/* Собираем содержимое карточки в одну колонку. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 0 16px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 3px solid;
+  box-shadow: 5px 5px #17142e77;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+/* Выделяем название категории цветной полосой. */
+.card__info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px;
+  background: var(--purple);
+  color: var(--paper);
+  border-bottom: 2px solid var(--ink);
+  text-transform: uppercase;
+  font: bold 15px monospace;
+}
+
+/* Рисуем квадрат в углу панели. */
+.card__info::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  box-shadow: inset -3px -3px #ab966e;
+}
+
+/* Центрируем логотипы в блоках одной высоты. */
+.card__art {
+  display: grid;
+  place-items: center;
+  height: 140px;
+  padding: 8px 16px;
+}
+
+/* Для светлых логотипов затемняем фон. */
+.card__art--dark {
+  background: var(--ink);
+  margin: 0 10px;
+  padding-inline: 8px;
+}
+
+img {
+  width: 100%;
+  height: 124px;
+  object-fit: contain;
+}
+
+/* Выравниваем текст карточки по общим отступам. */
+.card__description,
+.card__era,
+strong,
+.card__free {
+  margin: 0 14px;
+}
+
+/* Подбираем размер текста для эпохи, названия и описания. */
+.card__era {
+  font-size: 14px;
+  color: #52416a;
+}
+
+strong {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.card__description {
+  font:
+    15px/1.45 Arial,
+    sans-serif;
+  color: #393246;
+}
+
+/* Прижимаем число мест и стрелку к низу карточки. */
+.card__free {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+}
+
+.card__free::after {
+  content: '→';
+  background: var(--orange);
+  border: 2px solid;
+  padding: 0 7px;
+  font: bold 21px monospace;
+}
+
+/* Подсвечиваем выбранную карточку и показываем фокус клавиатуры. */
+.card:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 4px;
+}
+
+:host([selected]) .card__info {
+  background: #00534e;
+}
+
+:host([selected]) .card__free::after {
+  content: '✓';
+}
+
+/* При наведении слегка поднимаем карточку, если анимация разрешена. */
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: transform 0.15s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+  }
+}
