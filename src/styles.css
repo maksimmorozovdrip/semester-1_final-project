@@ -1,5 +1,540 @@
+/* Подключаем шрифт заголовков из папки fonts. */
+@font-face {
+  font-family: Pixel;
+  src: url('./fonts/press.ttf');
+  font-display: swap;
+}
+
+/* Задаём цвета и отступы для всего сайта. */
+:root {
+  --ink: #10102d;
+  --paper: #ffedc7;
+  --orange: #ff853d;
+  --teal: #39c5b6;
+  --purple: #51358c;
+  --focus: #175bcc;
+  --gap: 20px;
+}
+
+/* Учитываем рамки и отступы при расчёте размеров. */
+* {
+  box-sizing: border-box;
+}
+
+/* Сбрасываем стандартные отступы браузера. */
+body,
+h1,
+h2,
+p,
+fieldset {
+  margin: 0;
+}
+
+/* Выбираем фон страницы, цвет текста и шрифт. */
 body {
-  margin: 2rem;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
+  background: #f6e1bb;
+  color: var(--ink);
+  font:
+    17px/1.45 'Courier New',
+    monospace;
+}
+
+/* Ограничиваем ширину страницы и центрируем содержимое. */
+.wrap {
+  width: min(1140px, 91%);
+  margin: auto;
+}
+
+/* Если элементы не помещаются в ряд, переносим их ниже. */
+.row,
+.header,
+.header__nav,
+.record,
+.filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+
+/* Задаём вид заголовков и ссылок. */
+h2 {
+  font:
+    22px/1.5 Pixel,
+    monospace;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Оформляем кнопки и поля ввода в одном стиле. */
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  max-width: 100%;
+  padding: 9px 13px;
+  border-radius: 0;
+}
+
+button {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover,
+.primary {
+  background: var(--orange);
+}
+
+/* Делаем недоступные кнопки полупрозрачными и показываем курсор ожидания. */
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* При переходе клавишей Tab выделяем элемент рамкой. */
+:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Настраиваем шрифт и отступы внутри полей. */
+input,
+textarea {
+  display: block;
+  width: 100%;
+  font-weight: normal;
+  font-size: 16px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* Рисуем сетку на фоне шапки и главного экрана. */
+.sky {
+  --focus: var(--orange);
+
+  color: var(--paper);
+  background-color: var(--ink);
+  background-image:
+    linear-gradient(#78519226 1px, transparent 1px),
+    linear-gradient(90deg, #78519226 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Настраиваем отступы в шапке и вид ссылок. */
+.header {
+  padding: 28px 0;
+}
+
+.header__brand img {
+  display: block;
+}
+
+.header__nav {
+  font-weight: bold;
+  text-transform: uppercase;
+  gap: 36px;
+}
+
+.header__nav a:hover {
+  color: var(--orange);
+}
+
+/* Выделяем кнопку «Бронь» в шапке. */
+#open-booking {
+  background: var(--ink);
+  color: var(--teal);
+  border-color: currentcolor;
+  text-transform: uppercase;
+  padding: 6px 20px;
+}
+
+#open-booking:hover,
+#count {
+  color: var(--orange);
+}
+
+/* Ставим заголовок слева, рисунок справа. */
+.hero {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+  padding: 8px 0 40px;
+}
+
+h1 {
+  font:
+    clamp(34px, 5.75vw, 74px)/1.2 Pixel,
+    monospace;
+  color: var(--orange);
+  text-shadow: 4px 5px #06061a;
+  margin-bottom: 22px;
+}
+
+h1 span {
+  display: block;
+  color: var(--teal);
+}
+
+.hero p {
+  max-width: 440px;
+  font-size: 20px;
+}
+
+.hero__date {
+  text-transform: uppercase;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+/* Придаём ссылке на каталог вид кнопки. */
+.start {
+  display: inline-block;
+  margin-top: 26px;
+  padding: 14px 20px;
+  background: var(--teal);
+  color: var(--ink);
+  font-weight: bold;
+  text-transform: uppercase;
+  box-shadow: 4px 4px #06061a;
+}
+
+.start:hover {
+  background: var(--orange);
+}
+
+/* Расставляем звёзды вокруг краба. */
+.hero__art {
+  position: relative;
+  padding: 12% 6%;
+}
+
+.hero__art img {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 8px #6035ad) drop-shadow(0 0 22px #995aff40);
+}
+
+.hero__art::after {
+  content: '✦';
+  position: absolute;
+  top: 10%;
+  left: 3%;
+  color: #ffca59;
+  font-size: 32px;
+  text-shadow:
+    1em 2em #ffca59,
+    -0.5em 4em #ffca59;
+}
+
+/* Выделяем категории и счётчик сеансов оранжевой полосой. */
+.strip {
+  background: var(--orange);
+  padding: 24px 0;
+  border-block: 3px solid var(--ink);
+}
+
+#total {
+  font: bold 17px monospace;
+}
+
+.filters {
+  gap: 10px;
+  justify-content: flex-start;
+}
+
+.filters button {
+  background: transparent;
+  padding: 7px 12px;
+}
+
+.filters button:hover {
+  background: var(--paper);
+}
+
+.filters [aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.filters [aria-pressed='true']:hover {
+  color: var(--ink);
+}
+
+/* Добавляем отступы вокруг строки поиска. */
+.tools {
+  padding: 30px 0 22px;
+}
+
+#search {
+  width: 300px;
+  box-shadow: 3px 3px var(--ink);
+}
+
+/* Раскладываем карточки по четыре в ряд. */
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+#empty {
+  padding: 20px 0;
+}
+
+/* Пока форма открыта, запрещаем прокрутку страницы. */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Добавляем рамку и тень форме и карточкам заявок. */
+.panel,
+.record {
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 5px 6px var(--ink);
+  color: var(--ink);
+}
+
+/* Ограничиваем размеры окна, чтобы оно помещалось на экране. */
+.panel {
+  width: min(940px, 94%);
+  max-height: 90dvh;
+  padding: 68px 28px 28px;
+  background: linear-gradient(var(--purple) 41px, var(--ink) 41px 44px, var(--paper) 44px);
+}
+
+/* В открытом окне ставим описание и форму рядом. */
+.panel[open] {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 32px;
+}
+
+/* Затемняем фон за окном бронирования. */
+.panel::backdrop {
+  background: #080722ab;
+}
+
+/* Размещаем заголовок и кнопку закрытия вверху окна. */
+.panel::before {
+  content: 'БРОНИРОВАНИЕ';
+  position: absolute;
+  top: 10px;
+  left: 15px;
+  color: var(--paper);
+  font-weight: bold;
+}
+
+#close-booking {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 31px;
+  height: 31px;
+  padding: 0;
+  line-height: 1;
+  font-size: 24px;
+}
+
+/* Настраиваем вид названия и описания сеанса. */
+#details {
+  font:
+    bold 26px/1.2 'Courier New',
+    monospace;
+}
+
+#choose,
+.panel p,
+#list,
+.record {
+  margin-top: 16px;
+}
+
+#availability {
+  display: block;
+  margin-top: 12px;
+}
+
+fieldset {
+  display: grid;
+  gap: 14px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+form,
+label {
+  min-width: 0;
+}
+
+label {
+  font-weight: bold;
+  font-size: 15px;
+}
+
+label input,
+label textarea {
+  margin-top: 6px;
+}
+
+fieldset .row {
+  gap: 8px;
+  font-size: 15px;
+}
+
+/* Выделяем ошибки формы и загрузки. */
+.error,
+#notice {
+  display: block;
+  color: #9e2314;
+}
+
+.error:empty,
+#result:empty {
+  display: none;
+}
+
+/* При прокрутке оставляем сообщение об ошибке на виду. */
+#notice:not(:empty) {
+  position: sticky;
+  top: 6px;
+  z-index: 1;
+  margin: 16px auto;
+  width: 91%;
+  padding: 12px;
+  border: 2px solid;
+  background: #ffe4d8;
+}
+
+/* Выделяем историю заявок цветом и рамками. */
+#history {
+  background: #249d98;
+  border-block: 3px solid var(--ink);
+  margin-top: 48px;
+  padding: 36px 0;
+}
+
+/* Переносим длинные строки, чтобы они не выходили за края карточки. */
+.record {
+  padding: 18px;
+  overflow-wrap: anywhere;
+}
+
+/* Сохраняем пробелы и переносы строк в комментарии. */
+.record__comment {
+  white-space: pre-wrap;
+}
+
+/* Задаём цвета фона и текста в подвале. */
+footer {
+  background: var(--purple);
+  color: var(--paper);
+  padding: 24px 0;
+}
+
+/* На экранах до 1060 пикселей оставляем три колонки. */
+@media (width <= 1060px) {
+  .catalog {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .panel[open] {
+    grid-template-columns: 100%;
+    gap: var(--gap);
+  }
+}
+
+/* Переходим на две колонки и делаем шапку компактнее. */
+@media (width <= 860px) {
+  .catalog {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .header__nav {
+    gap: 14px;
+  }
+}
+
+/* На телефоне показываем карточки и блоки главного экрана друг под другом. */
+@media (width <= 660px) {
+  :root {
+    --gap: 12px;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 22px;
+    padding: 24px 0;
+  }
+
+  .header__nav {
+    font-size: 15px;
+  }
+
+  #open-booking {
+    padding: 5px 9px;
+  }
+
+  .hero {
+    grid-template-columns: 100%;
+    text-align: center;
+    padding: 16px 0;
+  }
+
+  h1 {
+    font-size: 10vw;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  .hero p {
+    margin: auto;
+  }
+
+  .hero__art {
+    width: min(78%, 320px);
+    margin: 14px auto 0;
+  }
+
+  .hero__art::after {
+    text-shadow: 10px 70px #ffca59;
+  }
+
+  .start {
+    margin-top: 16px;
+  }
+
+  .filters button {
+    font-size: 15px;
+    padding: 6px 9px;
+  }
+
+  #search {
+    width: 100%;
+  }
+
+  .panel {
+    padding: 60px 16px 18px;
+  }
+
+  .catalog {
+    grid-template-columns: 1fr;
+  }
 }
