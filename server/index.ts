@@ -41,7 +41,7 @@ async function api(req: IncomingMessage, res: ServerResponse, path: string) {
 
   // Возвращает код ошибки и её описание.
   function fail(status: number, code: string, message: string) {
-    reply(status, { error: { code, message } })
+    reply(status, { error: { code: `Не удалось загрузить каталог: ${message}. Повторите попытку.` } })
   }
 
   // Проверяем, существует ли адрес и разрешён ли для него этот метод.
