@@ -17,6 +17,8 @@ const filters = element('filters')
 const cards = element('cards')
 const dialog = document.querySelector('dialog')!
 const form = document.querySelector('form')!
+const comment = form.querySelector<HTMLTextAreaElement>('[name="comment"]')!
+const commentCount = element('comment-count')
 const fields = document.querySelector('fieldset')!
 const result = element('result')
 const list = element('list')
@@ -36,7 +38,7 @@ function renderCatalog() {
   const query = search.value.trim().toLowerCase()
   const found = items.filter((item) => {
     const matchesCategory = !category || item.category === category
-    return matchesCategory && item.title.toLowerCase().includes(query)
+    return matchesCategory && (item.description.toLowerCase().includes(query)|| item.title.toLowerCase().includes(query) )
   })
 
   // Обновляем счётчик и фильтры. Если совпадений нет, предлагаем сбросить поиск.
@@ -144,7 +146,7 @@ function renderHistory(bookings: Booking[]) {
     const row = document.importNode(record.content, true)
     const item = items.find((item) => item.id === booking.itemId)
     const active = booking.status === 'active'
-    const state = active ? 'Активна' : 'Отменена'
+    const state = active ? 'Действует' : 'Отменена'
     row.querySelector('strong')!.textContent = item?.title ?? booking.itemId
     row.querySelector('.record__details')!.textContent =
       `${booking.name} · Мест: ${booking.quantity} · ${state}`
@@ -216,6 +218,21 @@ async function cancelOrder(id: string) {
   await reload()
 }
 
+// Показывает длину комментария при вводе, сбросе и восстановлении формы.
+function updateCommentCount() {
+  commentCount.textContent = String(comment.value.length)
+}
+
+// Убираем ошибку длины, когда комментарий снова укладывается в лимит.
+comment.oninput = () => {
+  updateCommentCount()
+  const error = element('comment-error')
+  if (error.textContent && comment.value.length <= 200) {
+    if (result.textContent === error.textContent) result.textContent = ''
+    error.textContent = ''
+  }
+}
+
 // Читает поля формы как текст, включая количество мест.
 function readForm(): Draft {
   const data = new FormData(form)
@@ -285,6 +302,7 @@ form.onsubmit = async (event) => {
 
   // После подтверждения удаляем черновик, закрываем форму и обновляем список заявок.
   form.reset()
+  updateCommentCount()
   result.textContent = ''
   status.textContent = 'Заявка сохранена.' + clearDraft()
   dialog.close()
@@ -306,6 +324,7 @@ element('draft').onclick = () => {
 // Сбрасываем форму и выбор игры, удаляем черновик.
 element('clear').onclick = () => {
   form.reset()
+  updateCommentCount()
   selected = ''
   clearErrors()
   result.textContent = 'Форма очищена.' + clearDraft()
@@ -324,6 +343,7 @@ function restoreDraft() {
       field.value = value
     }
   }
+  updateCommentCount()
   result.textContent = 'Восстановлен черновик. Места ещё не заняты.'
   openBooking()
 }
