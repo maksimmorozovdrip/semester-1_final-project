@@ -120,10 +120,12 @@
 
             <!-- Добавляем необязательное поле для комментария. -->
             <label>
-              Комментарий (до 200 символов, необязательно)
+              Комментарий: <span id="comment-count">0</span> / 200
               <textarea name="comment" rows="2" aria-describedby="comment-error"></textarea>
               <span class="error" id="comment-error"></span>
             </label>
+
+
 
             <!-- Отправляем заявку, сохраняем черновик или очищаем форму. -->
             <button class="primary" id="submit">Забронировать</button>

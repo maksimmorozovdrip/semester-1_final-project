@@ -18,9 +18,9 @@ export function remaining(item: Session, bookings: Booking[]): number {
   return free
 }
 
-// Проверяет, что число мест целое, от 1 до 5 и не больше остатка.
+// Проверяет, что число мест целое, от 1 до 3 и не больше остатка.
 export function fits(quantity: number, free = Infinity): boolean {
-  return Number.isInteger(quantity) && quantity >= 1 && quantity <= 5 && quantity <= free
+  return Number.isInteger(quantity) && quantity >= 1 && quantity <= 3 && quantity <= free
 }
 
 // Проверяет, что передан объект. Массивы и null не подходят.
@@ -78,7 +78,7 @@ export function errors(data: Record<string, unknown>) {
     issues.email = 'Введите адрес вида name@example.org.'
   }
   if (typeof data.quantity !== 'number' || !fits(data.quantity)) {
-    issues.quantity = 'Введите целое число от 1 до 5.'
+    issues.quantity = 'Введите целое число от 1 до 3.'
   }
   // Считаем все символы комментария, включая пробелы.
   if (typeof data.comment !== 'string' || data.comment.length > 200) {

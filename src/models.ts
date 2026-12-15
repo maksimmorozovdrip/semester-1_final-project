@@ -16,7 +16,7 @@ export interface Session {
 export interface Item extends Session {
   remaining: number
 }
-
+33
 // Задаёт поля, которые форма отправляет на сервер.
 export interface BookingInput {
   itemId: string

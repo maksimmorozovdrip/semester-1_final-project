@@ -45,18 +45,7 @@ body {
   margin: auto;
 }
 
-/* Если элементы не помещаются в ряд, переносим их ниже. */
-.row,
-.header,
-.header__nav,
-.record,
-.filters {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--gap);
-}
+
 
 /* Задаём вид заголовков и ссылок. */
 h2 {
@@ -469,7 +458,19 @@ footer {
     gap: 14px;
   }
 }
-
+/* Если элементы не помещаются в ряд, переносим их ниже. */
+@media(width <=400px) {.row,
+.header,
+.header__nav,
+.record,
+.filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}}
+/*я не понимаю как сделать, чтобы точно при 480 пикселях в ширину переносились кнопки друг под друга, но у меня фактически уже прописано, что если не помещаются элементы в строку, то они переносятся. проверка по ширине @media(width <=400px) почему то не работает(  */
 /* На телефоне показываем карточки и блоки главного экрана друг под другом. */
 @media (width <= 660px) {
   :root {
